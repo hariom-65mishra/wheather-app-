@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wheather app</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">    
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluidac">
+
+            <a class="navbar-brand" href="#">Wheather app</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://www.google.com/search?q=google+wheather&sca_esv=
+                        f0f7d3a8a529a5b8&sxsrf=AKL5yDgtR23Ee-qTcwTnbGpEL1S2Iwx9Bg%3A1793789228795&ei=
+                        LA3rasf7L-yrhvcP256jyAI&uact=5&oq=google+wheather&gs_lp=
+                        Egxnd3Mtd2l6LXNlcnAiD2dvb2dsZSB3aGVhdGhlcjIHECMYsQIYJzIUEAAYgAQYigUYkQIYsQMYgwEYy
+                        QMyDBAAGIAEGAoYCxiSAzIMEAAYgAQYChgLGJIDMgsQABiABBiKBRiRAjILEAAYgAQYigUYkQIyCxAAGIAEGIoFGJECMgwQ
+                        ABiABBgKGAsYsQMyDBAAGIAEGAoYCxixAzIPEAAYgAQYChgLGLEDGIMBSPQWUL0EWLgKcAF4AJABAJgByQOgAfgKqgEJMC4xLjIu
+                        MS4xuAEDyAEA-AEBmAICoALLAsICChAAGEcY1gQYsAPCAg0QABiABBiKBRhDGLADwgIOEAAY5AIY1gQYsAPYAQHCAhcQLhjcB
+                        hi4BhjaBhjYAhjIAxiwA9gBAZgDAOIDBRIBMSBAiAYBkAYRugYGCAEQARgJkgcFMS4wLjGgB8YzsgcDMi0xuAeOAsIHBTMtMS4xyAcl
+                        gAgB&sclient=gws-wiz-serp">About this app</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Dropdown
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Delhi</a></li>
+                            <li><a class="dropdown-item" href="#">pune</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="#">Bihar</a></li>
+                        </ul>
+                    </li>
+                    
+                </ul>
+                <form class="d-flex" role="search" onsubmit="event.preventDefault(); getWeather();">
+                    <input id="city" class="form-control me-2" type="search" id="cityInput"
+                        placeholder="Enter city name" aria-label="Search" />
+                    <button class="btn btn-outline-success" type="submit" id="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <main>
+            <h2 class="display-6 text-center mb-4">Wheather for <span id="cityName"></span></h2>
+            <div class="row row-cols-1 row-cols-md-3 mb-3 text-center">
+                <div class="col">
+                    <div class="card mb-4 rounded-3 shadow-sm">
+                        <div class="card-header py-3">
+                            <h4 class="my-0 fw-normal">Temperatures</h4>
+                        </div>
+                        <div class="card-body">
+                            <h1 class="card-title pricing-card-title"><span id="temp2"></span><small
+                                    class="text-body-secondary fw-light"></small></h1>
+                            <ul class="list-unstyled mt-3 mb-4">
+                                <li>Temperatures is <span id="temp"></span></li>
+                                <li>min Temperature is<span id="min_temp"></span></li>
+                                <li> feels like <span id="max_temp"></span></li>
+
+                            </ul> <button type="button" class="w-100 btn btn-lg btn-primary">🙂🥶🥵</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card mb-4 rounded-3 shadow-sm">
+                        <div class="card-header py-3">
+                            <h4 class="my-0 fw-normal">Humidity info</h4>
+                        </div>
+                        <div class="card-body">
+                            <h1 class="card-title pricing-card-title"> <span id="humidity2"></span><small
+                                    class="text-body-secondary fw-light"></small></h1>
+                            <ul class="list-unstyled mt-3 mb-4">
+                                <li>Humidity is <span id="humidity"></span></li>
+                                <li>wind Degree is <span id="wind_degrees"></span></li>
+                                <li>Feels like <span id="feels_like"></span></li>
+
+                            </ul> <button type="button" class="w-100 btn btn-lg btn-primary">🙂🥶🥵</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card mb-4 rounded-3 shadow-sm border-primary">
+                        <div class="card-header py-3 text-bg-primary border-primary">
+                            <h4 class="my-0 fw-normal">Wind info</h4>
+                        </div>
+                        <div class="card-body">
+                            <h1 class="card-title pricing-card-title"> <span id="wind_speed2"></span><small
+                                    class="text-body-secondary fw-light"></small></h1>
+                            <ul class="list-unstyled mt-3 mb-4">
+
+                                <li>wind speed is <span id="wind_speed"></span></li>
+                                <li>Sunrise is <span id="sunrise"></span></li>
+                                <li>sunset is <span id="sunset"></span></li>
+                            </ul> <button type="button" class="w-100 btn btn-lg btn-primary">🙂🥶🥵</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table text-center">
+                    <thead>
+                        <tr>
+
+                            <th style="width: 18%;">City</th>
+                            <th style="width: 22%;">Cloud_pct</th>
+                            <th style="width: 22%;">Feels_like</th>
+                            <th style="width: 22%;">Humidity</th>
+                            <th style="width: 22%;">Max_temp</th>
+                            <th style="width: 22%;">Min_temp</th>
+                            <th style="width: 22%;">Sunrise</th>
+                            <th style="width: 22%;">Sunset</th>
+                            <th style="width: 22%;">Temp</th>
+                            <th style="width: 22%;">Wind_degrees</th>
+                            <th style="width: 22%;">Wind_speed</th>
+
+                        </tr>
+                    </thead>
+
+                    <tbody id="cityTable">
+                        <tr>
+                            <th scope="row" class="text-start">Delhi</th>
+                            <td id="d_cloud"></td>
+                            <td id="d_feels"></td>
+                            <td id="d_humidity"></td>
+                            <td id="d_max"></td>
+                            <td id="d_min"></td>
+                            <td id="d_sunrise"></td>
+                            <td id="d_sunset"></td>
+                            <td id="d_temp"></td>
+                            <td id="d_wind_deg"></td>
+                            <td id="d_wind_speed"></td>
+                        </tr>
+                    </tbody>
+                    <tbody>
+                        <tr>
+                            <th scope="row" class="text-start">pune</th>
+                            <td id="p_cloud"></td>
+                            <td id="p_feels"></td>
+                            <td id="p_humidity"></td>
+                            <td id="p_max"></td>
+                            <td id="p_min"></td>
+                            <td id="p_sunrise"></td>
+                            <td id="p_sunset"></td>
+                            <td id="p_temp"></td>
+                            <td id="p_wind_deg"></td>
+                            <td id="p_wind_speed"></td>
+
+
+                        </tr>
+                    </tbody>
+                    <tbody>
+                        <tr>
+                            <th scope="row" class="text-start">Bihar</th>
+
+
+                            <td id="b_cloud"></td>
+                            <td id="b_feels"></td>
+                            <td id="b_humidity"></td>
+                            <td id="b_max"></td>
+                            <td id="b_min"></td>
+                            <td id="b_sunrise"></td>
+                            <td id="b_sunset"></td>
+                            <td id="b_temp"></td>
+                            <td id="b_wind_deg"></td>
+                            <td id="b_wind_speed"></td>
+
+
+                        </tr>
+                    </tbody>
+                    <tbody>
+                        <tr>
+                            <th scope="row" class="text-start">Darbhanga</th>
+
+                            <td id="D_cloud"></td>
+                            <td id="D_feels"></td>
+                            <td id="D_humidity"></td>
+                            <td id="D_max"></td>
+                            <td id="D_min"></td>
+                            <td id="D_sunrise"></td>
+                            <td id="D_sunset"></td>
+                            <td id="D_temp"></td>
+                            <td id="D_wind_deg"></td>
+                            <td id="D_wind_speed"></td>
+
+
+                        </tr>
+                    </tbody>
+
+                    
+                    
+                    <tbody>
+
+                        <tr>
+                            <th scope="row" class="text-start">vaishali</th>
+                            <td id="v_cloud"></td>
+                            <td id="v_feels"></td>
+                            <td id="v_humidity"></td>
+                            <td id="v_max"></td>
+                            <td id="v_min"></td>
+                            <td id="v_sunrise"></td>
+                            <td id="v_sunset"></td>
+                            <td id="v_temp"></td>
+                            <td id="v_wind_deg"></td>
+                            <td id="v_wind_speed"></td>
+
+                        </tr>
+                    </tbody>
+                    <tbody>
+                        <tr>
+                            <th scope="row" class="text-start">Noida</th>
+                            <td id="n_cloud"></td>
+                            <td id="n_feels"></td>
+                            <td id="n_humidity"></td>
+                            <td id="n_max"></td>
+                            <td id="n_min"></td>
+                            <td id="n_sunrise"></td>
+                            <td id="n_sunset"></td>
+                            <td id="n_temp"></td>
+                            <td id="n_wind_deg"></td>
+                            <td id="n_wind_speed"></td>
+                           
+                        </tr>
+                    </tbody>
+                    <tbody>
+                    
+                    
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
